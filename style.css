@@ -605,17 +605,13 @@ h1 {
 }
 
 .capture-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .capture-card {
   overflow: hidden;
-  flex: 1 1 calc((100% - 54px) / 4);
-  min-width: 220px;
-  max-width: 280px;
   margin: 0;
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
@@ -623,8 +619,8 @@ h1 {
 .capture-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: clamp(280px, 32vw, 420px);
+  object-fit: contain;
   background: #e9e5dc;
   transition: transform 280ms ease;
 }
@@ -1344,6 +1340,16 @@ h1 {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .capture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capture-image {
+    height: auto;
+    max-height: 360px;
+    aspect-ratio: 16 / 10;
   }
 
   .contact-main {
